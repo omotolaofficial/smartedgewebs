@@ -1,8 +1,24 @@
+# dependencies
 node_modules/
-build/
+
+# build output
 dist/
+build/
 coverage/
-.DS_Store
+
+# logs
+logs
 *.log
-.env*
-!.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# environment variables
+.env
+.env.*
+
+# OS files
+.DS_Store
+
+# IDE
+.vscode/
