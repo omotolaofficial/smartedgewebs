@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "ProjectRequest": {
+      "title": "Project Request",
+      "description": "A client request for a new project",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Client's full name" },
+        "email": { "type": "string", "format": "email", "description": "Client's email" },
+        "phone": { "type": "string", "description": "Client's phone number" },
+        "company": { "type": "string", "description": "Client's company name (optional)" },
+        "projectType": { "type": "string", "description": "Type of project (e.g., Website Design)" },
+        "description": { "type": "string", "description": "Project description" },
+        "problem": { "type": "string", "description": "Problem to solve" },
+        "hasExistingWebsite": { "type": "string", "description": "Yes or No" },
+        "referenceLinks": { "type": "string", "description": "Reference links (optional)" },
+        "designStyle": { "type": "string", "description": "Design style preference" },
+        "colors": { "type": "string", "description": "Color preferences (optional)" },
+        "inspirationLinks": { "type": "string", "description": "Inspiration links (optional)" },
+        "budget": { "type": "string", "description": "Budget range" },
+        "timeline": { "type": "string", "description": "Timeline preference" },
+        "timestamp": { "type": "string", "format": "date-time", "description": "Submission time" },
+        "status": { "type": "string", "description": "Status of the request (e.g., new, in-progress)" }
+      },
+      "required": ["name", "email", "phone", "projectType", "description", "problem", "hasExistingWebsite", "designStyle", "budget", "timeline", "timestamp", "status"]
+    },
+    "Message": {
+      "title": "Contact Message",
+      "description": "A message submitted via the contact form",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "service": { "type": "string" },
+        "message": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "description": "read or unread" }
+      },
+      "required": ["firstName", "lastName", "email", "service", "message", "timestamp", "status"]
+    },
+    "PortfolioProject": {
+      "title": "Portfolio Project",
+      "description": "A project displayed in the portfolio",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "category", "imageUrl", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/projectRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ProjectRequest" },
+      "description": "Stores all client project requests"
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Stores contact form messages"
+    },
+    "/portfolio/{projectId}": {
+      "schema": { "$ref": "#/entities/PortfolioProject" },
+      "description": "Stores portfolio projects"
+    }
+  }
+}
