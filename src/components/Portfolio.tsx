@@ -4,7 +4,7 @@ import { Card, CardContent } from './ui/card';
 import { motion, AnimatePresence } from 'motion/react';
 import { db } from '../firebase';
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
-import pastorImage from "../assets/edit flyer.jpeg"; // Local image for fallback project
+import pastorImage from "../assets/edit-flyer.jpeg"; // Local image for fallback project
 import wisdomimage from "../assets/wisdomimage.png"; // Local image for fallback project
 import sunglowimage from "../assets/sunglowpage.png"; // Local image for fallback project
 import kikeimage from "../assets/kike-original.png";
